@@ -65,40 +65,9 @@ The goal is to support employees and service-desk teams—not to replace IT staf
 
 ## How the agent works
 
-```text
-Incoming message
-       |
-       v
-Route with the language model
-       |
-       +-- Greeting / casual chat --> Direct response
-       |
-       +-- IT support question
-               |
-               v
-        Retrieve private KB chunks from Pinecone
-               |
-               v
-        Grade private evidence
-          |                 |
-       Sufficient          Weak
-          |                 |
-          v                 v
-     Answer from KB     Search with Tavily
-                             |
-                             v
-                      Grade web evidence
-                       |             |
-                   Sufficient       Weak
-                       |             |
-                       v             v
-                  Web answer    Rewrite query and retry
-                                      |
-                           Retry limit reached?
-                                      |
-                                      v
-                            Insufficient-evidence response
-```
+<img width="1920" height="1280" alt="image_20261206_194756" src="https://github.com/user-attachments/assets/de8cd832-40be-4272-98a1-13f99de336bb" />
+
+
 
 Unlike a basic `retrieve → generate` RAG flow, this LangGraph workflow uses conditional routing based on the message type and evidence grades. The browser UI displays the returned trace so users can see whether the request used the private KB, web search, or a direct response.
 
